@@ -6,6 +6,7 @@ The format is based on [Keep a Changelog](http://keepachangelog.com/)
 and this project adheres to [Semantic Versioning](http://semver.org/).
 
 ## Unreleased
+- Amia sailing system foundation alpha. The dev server is now updated to further test the new sailing system.
 
 ### Added
 - 5 new weapon visuals: mind, shadow, blue flame, green hue, odd hue.

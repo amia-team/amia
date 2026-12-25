@@ -50,14 +50,19 @@ void ActivateItem( )
 
         effect ePoly = EffectPolymorph( 212 );
 
+    // Never link two or more AC bonuses to a polymorph: taking another shape while
+    // shifted then crashes the server. The bonus is applied on its own instead, and
+    // GreaterWildshapeBonusRemover in AmiaReforged removes it by this tag on unshift.
+    effect eBonus = EffectVisualEffect( VFX_DUR_CESSATE_POSITIVE );
+
     if( GetSubString( Get2DAString( "polymorph", "Name", 212 ), 0, 12 ) == "CUSTOM_TYPE_" ) {
 
-        ePoly = EffectShifterProgressionACEffect( oPC, ePoly );
+        eBonus = EffectShifterProgressionACEffect( oPC, eBonus );
 
         // Addition for Shifter AB buff.
         if ( StringToInt( Get2DAString( "polymorph", "NATURALACBONUS", 212 ) ) > 0 )
         {
-            ePoly = EffectLinkEffects( EffectAttackIncrease( StringToInt( Get2DAString( "polymorph", "NATURALACBONUS", 212 ) ) ), ePoly );
+            eBonus = EffectLinkEffects( EffectAttackIncrease( StringToInt( Get2DAString( "polymorph", "NATURALACBONUS", 212 ) ) ), eBonus );
         }
     }
     else if( GetHasFeat( 260 ) ){
@@ -89,6 +94,7 @@ void ActivateItem( )
     ePoly = SupernaturalEffect( ePoly );
     ClearAllActions(); // prevents an exploit
     ApplyEffectToObject( DURATION_TYPE_PERMANENT, ePoly, oPC );
+    ApplyEffectToObject( DURATION_TYPE_PERMANENT, TagEffect( SupernaturalEffect( eBonus ), "greater_wildshape_bonus" ), oPC );
     //--------------------------------------------------------------------------
     // This code handles the merging of item properties
     //--------------------------------------------------------------------------
